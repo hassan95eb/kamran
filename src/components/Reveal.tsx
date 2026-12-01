@@ -1,3 +1,4 @@
+'use client'
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react'
 
 interface RevealProps {
@@ -10,15 +11,16 @@ interface RevealProps {
 /** Subtle, once-only rise + fade as the element enters the viewport. */
 export function Reveal({ children, delay = 0, className = '', as = 'div' }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null)
-  const [shown, setShown] = useState(false)
+  const [shown, setShown] = useState(true)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       setShown(true)
       return
     }
+    setShown(false)
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

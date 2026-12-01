@@ -2,10 +2,9 @@ import { Reveal } from '../components/Reveal'
 import { useLang } from '../i18n'
 
 const channels = [
-  { label: 'Email', fa: 'ایمیل', value: 'studio@kamranhosseinzadeh.com', href: 'mailto:studio@kamranhosseinzadeh.com' },
-  { label: 'Instagram', fa: 'اینستاگرام', value: '@k.hosseinzadeh', href: 'https://instagram.com' },
-  { label: 'IMDb', fa: 'آی‌ام‌دی‌بی', value: 'Kamran Hosseinzadeh', valueFa: 'کامران حسین‌زاده', href: 'https://imdb.com' },
-  { label: 'TiWall', fa: 'تیوال', value: 'Kamran Hosseinzadeh', valueFa: 'کامران حسین‌زاده', href: 'https://tiwall.com' },
+  { label: 'Instagram', fa: 'اینستاگرام', value: '@kamran.hosseinzade', href: 'https://www.instagram.com/kamran.hosseinzade/' },
+  { label: 'IMDb', fa: 'آی‌ام‌دی‌بی', value: 'Kamran Hosseinzadeh', valueFa: 'کامران حسین‌زاده', href: 'https://www.imdb.com/name/nm15654704/' },
+  { label: 'TiWall', fa: 'تیوال', value: 'Kamran Hosseinzadeh', valueFa: 'کامران حسین‌زاده', href: 'https://www.tiwall.com/kamran.hosseinzade' },
 ]
 
 export function Contact() {
@@ -29,14 +28,14 @@ export function Contact() {
           {isFa ? (
             <>
               <p className="max-w-lg text-xl leading-[1.95] text-mist">
-                برای برنامه‌ریزی جشنواره، پخش، انتخاب بازیگر یا همکاری در سینما و تئاتر، مستقیم پیام بدهید. به درخواست‌های جدی همیشه پاسخ داده می‌شود.
+                برای برنامه‌ریزی جشنواره، پخش، انتخاب بازیگر یا همکاری در سینما و تئاتر، از راه‌های ارتباطی زیر استفاده کنید.
               </p>
             </>
           ) : (
             <>
               <p className="max-w-lg text-xl leading-relaxed text-mist">
                 For festival programming, distribution, casting, or collaboration on film and stage work,
-                reach out directly. Serious enquiries are always answered.
+                use the channels listed here.
               </p>
             </>
           )}

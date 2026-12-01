@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link } from '../components/Navigation'
 import { categories, categoryFa, projects, type Category } from '../data/projects'
 import { Latin, Farsi, useLang } from '../i18n'
 
@@ -45,6 +45,7 @@ export function Works() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
+                aria-pressed={active}
                 className={`group flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] transition-colors ${
                   active ? 'text-bone' : 'text-steel hover:text-mist'
                 }`}
@@ -84,12 +85,12 @@ export function Works() {
               {/* Thumbnail reveals on hover (desktop) */}
               <div className="col-span-6 hidden md:col-span-3 md:block">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-sm bg-graphite opacity-0 transition-all duration-500 group-hover:opacity-100">
-                  <img
+                  {p.cover ? <img
                     src={p.cover.src}
                     alt={t(p.cover.alt, p.fa.coverAlt)}
                     loading="lazy"
                     className="h-full w-full scale-105 object-cover grayscale transition-transform duration-700 group-hover:scale-100"
-                  />
+                  /> : <span aria-hidden className="flex h-full items-center justify-center font-display text-3xl text-mist/50">{n(p.year)}</span>}
                 </div>
               </div>
 

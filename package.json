@@ -1,29 +1,36 @@
 {
-  "name": "figma-make-app",
+  "name": "kamran-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "preview": "next start --hostname 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "verify:release": "node scripts/verify-release.mjs",
+    "verify:browser": "node scripts/check-browser.mjs",
     "format": "oxfmt",
     "baseline:capture": "node scripts/capture-baseline.mjs desktop && node scripts/capture-baseline.mjs tablet && node scripts/capture-baseline.mjs mobile"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.0",
+    "@fontsource/gulzar": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "next": "^16.4.6",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-router": "^8.4.0"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.0.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^6.0.0",
     "oxfmt": "^0.2.0",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.0",
-    "vite": "^8.0.5"
+    "typescript": "^5.7.0"
   }
 }

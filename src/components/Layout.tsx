@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+'use client'
+import { useEffect, useState, type ReactNode } from 'react'
+import { usePathname } from 'next/navigation'
+import { Link, NavLink } from './Navigation'
 import { LangSwitch, Latin, navItems, useLang } from '../i18n'
 
-export function Layout() {
-  const { pathname } = useLocation()
+export function Layout({ children }: { children: ReactNode }) {
+  const pathname = usePathname()
   const { lang, dir, rest, to, t } = useLang()
   const nav = navItems.map((i) => ({ to: to(i.to), label: t(i.en, i.fa) }))
   const [scrolled, setScrolled] = useState(false)
@@ -13,13 +15,6 @@ export function Layout() {
     window.scrollTo(0, 0)
     setMenuOpen(false)
   }, [pathname])
-
-  // Semantic language + direction on the document itself
-  useEffect(() => {
-    document.documentElement.lang = lang
-    document.documentElement.dir = dir
-    document.title = lang === 'fa' ? 'کامران حسین‌زاده — فیلم‌ساز' : 'Kamran Hosseinzadeh — Filmmaker'
-  }, [lang, dir])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -32,7 +27,7 @@ export function Layout() {
   if (rest === '/') {
     return (
       <div lang={lang} dir={dir} className="min-h-screen bg-ink text-bone">
-        <Outlet />
+        <main>{children}</main>
       </div>
     )
   }
@@ -112,7 +107,7 @@ export function Layout() {
       </header>
 
       <main>
-        <Outlet />
+        {children}
       </main>
 
       {/* Home closes on its own end frame */}
@@ -145,9 +140,9 @@ function Footer() {
               <p className="eyebrow text-steel">{t('Elsewhere', 'جای دیگر')}</p>
               <ul className="mt-4 space-y-2">
                 {[
-                  [t('Instagram', 'اینستاگرام'), 'https://instagram.com'],
-                  [t('IMDb', 'آی‌ام‌دی‌بی'), 'https://imdb.com'],
-                  [t('TiWall', 'تیوال'), 'https://tiwall.com'],
+                  [t('Instagram', 'اینستاگرام'), 'https://www.instagram.com/kamran.hosseinzade/'],
+                  [t('IMDb', 'آی‌ام‌دی‌بی'), 'https://www.imdb.com/name/nm15654704/'],
+                  [t('TiWall', 'تیوال'), 'https://www.tiwall.com/kamran.hosseinzade'],
                 ].map(([label, href]) => (
                   <li key={label}>
                     <a

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link } from '../components/Navigation'
 import { LangSwitch, navItems, roles, useLang } from '../i18n'
+import { getProject } from '../data/projects'
 
 // Local copies so stills load reliably in the preview (swap for real frames later)
 const img = {
@@ -28,10 +29,11 @@ const credits: { year: number; title: string; fa: string; role: Role; still: str
 ]
 
 export function Home() {
-  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reduced, setReduced] = useState(false)
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = () => setReduced(media.matches)
+    update()
     media.addEventListener('change', update)
     return () => media.removeEventListener('change', update)
   }, [])
@@ -197,8 +199,8 @@ function Hero() {
         <span className="opening__front meta home-meta absolute bottom-[clamp(4rem,8vw,8rem)] end-4 text-bone/90">
           <span className="text-signal">■</span>{' '}
           {t(
-            <>Latent (for her) — 2023 · frame 00:41:07</>,
-            <>مکنون — {n(2023)} · فریم {n('00:41:07')}</>,
+            <>Latent (for her) — 2023 · visual reference</>,
+            <>مکنون — {n(2023)} · تصویر مفهومی</>,
           )}
         </span>
       </div>
@@ -286,7 +288,7 @@ function Hero() {
         <p className="meta home-meta col-span-3 hidden text-mist/75 md:block">
           {t('Cinema and theatre', 'سینما و تئاتر')}
           <br />
-          {t('Tehran, since 2012', `تهران، از ${n(2012)}`)}
+          {t('Tehran, since 2009', `تهران، از ${n(2009)}`)}
         </p>
         <p className="meta home-meta col-span-6 text-end text-mist/75 md:col-span-6">
           {t('Scroll — selected works', 'ادامه — همکاری‌های منتخب')} ↓
@@ -315,11 +317,11 @@ function SelectedWorks() {
         </p>
         {isFa ? (
           <p className="col-span-12 max-w-lg font-display text-[1.9rem] text-mist md:col-span-6 md:col-start-5">
-            سه فیلم، سه نقش متفاوت. <em className="text-bone">کارنامه‌ای که سر صحنهٔ فیلم‌های <span className="text-signal">دیگران</span> شکل گرفت.</em>
+            سه فیلم، سه نقش متفاوت. <em className="text-bone">تجربهٔ سینما از <span className="text-signal">زاویه‌های متفاوت.</span></em>
           </p>
         ) : (
           <p className="col-span-12 max-w-md font-display text-3xl leading-[1.1] text-mist md:col-span-5 md:col-start-5">
-            Three films, three different roles. <em className="text-bone">A career shaped on <span className="text-signal">other people’s</span> sets.</em>
+            Three films, three different roles. <em className="text-bone">Cinema from <span className="text-signal">different perspectives.</span></em>
           </p>
         )}
       </div>
@@ -535,11 +537,12 @@ function useChapter(dep: unknown) {
 function Featured() {
   const { isFa, t, n, to, arrow } = useLang()
   const chapter = useChapter(isFa)
+  const project = getProject('latent-for-her')!
   return (
     <section ref={chapter} className="chapter relative bg-ink text-ink" style={{ ['--dir' as string]: isFa ? -1 : 1 }}>
       {/* back plane: the light field enters as a new frame inside the remaining dark */}
       <div aria-hidden className="ch-field absolute inset-0 bg-bone" />
-      <div className="ch-cue relative grid grid-cols-12 gap-4 px-6 pt-10 md:px-10">
+      <div className="ch-cue relative grid grid-cols-12 gap-4 px-6 pt-16 md:px-10 md:pt-24">
         <p className="meta col-span-6 md:col-span-3">
           <span className="me-2 inline-block h-2 w-2 bg-signal align-middle" aria-hidden />{t('Authored work', 'اثر شخصی')}
         </p>
@@ -550,7 +553,7 @@ function Featured() {
 
       {/* Bilingual title: both names are display type; the page language takes the lead */}
       {isFa ? (
-        <div className="relative top-6 mt-10 grid grid-cols-12 items-end gap-4 px-6 md:px-10">
+        <div className="relative top-6 mt-14 grid grid-cols-12 items-end gap-4 px-6 md:mt-24 md:px-10">
           <h2 className="ch-title col-span-12 font-display text-[clamp(5rem,13vw,13rem)] !leading-[1.05] md:col-span-8">
             مکنون
           </h2>
@@ -559,7 +562,7 @@ function Featured() {
           </p>
         </div>
       ) : (
-        <div className="relative top-6 mt-10 grid grid-cols-12 gap-4 px-6 md:px-10">
+        <div className="relative top-6 mt-14 grid grid-cols-12 gap-4 px-6 md:mt-24 md:px-10">
           <h2 className="ch-title col-span-12 font-display text-[clamp(4rem,11vw,11rem)] leading-[0.82] tracking-[-0.02em] md:col-span-10 md:col-start-3">
             Latent <em className="ch-title2 inline-block text-steel">(for her)</em>
           </h2>
@@ -588,17 +591,15 @@ function Featured() {
           <dt className="text-steel">{t('Kamran’s role', 'نقش کامران')}</dt>
           <dd className="font-medium text-signal">{t('Director / Producer', roles['Director / Producer'])}</dd>
           <dt className="text-steel">{t('Format', 'قالب')}</dt>
-          <dd>{t('Feature, available light', 'بلند، با نور موجود')}</dd>
-          <dt className="text-steel">{t('Shot in', 'لوکیشن')}</dt>
-          <dd>{t('Tehran, northern edge', 'حاشیهٔ شمالی تهران')}</dd>
+          <dd>{t(project.format, project.fa.format)}</dd>
         </dl>
         {isFa ? (
           <p className="col-span-12 mt-8 max-w-[30ch] font-display text-[1.6rem] md:col-span-4 md:col-start-5 md:mt-0">
-            زنی به خانه‌ای برمی‌گردد که روزی از آن گریخته بود. در سه روز، اتاق‌ها بیش از خودش به یاد می‌آورند.
+            {project.fa.logline}
           </p>
         ) : (
           <p className="col-span-12 mt-8 max-w-[34ch] font-display text-[1.75rem] leading-[1.15] md:col-span-4 md:col-start-5 md:mt-0">
-            A woman returns to the house she once fled. Over three days, the rooms remember more than she does.
+            {project.logline}
           </p>
         )}
         <div className="col-span-12 mt-8 flex items-end md:col-span-3 md:col-start-10 md:mt-0 md:justify-end">
@@ -675,7 +676,7 @@ function AboutFragment() {
   useGlide(ref)
   const portrait = (
     <span className="mx-[0.25em] inline-block h-[0.9em] w-[1.6em] translate-y-[0.12em] overflow-hidden bg-graphite align-baseline">
-      <img src={img.portrait} alt={t('Kamran Hosseinzadeh, eyes closed, in low light', 'کامران حسین‌زاده با چشمان بسته، در نور کم')} className="still about-portrait h-full w-full object-cover" />
+      <img src={img.portrait} alt={t('Illustrative portrait in low light', 'پرترهٔ مفهومی در نور کم')} className="still about-portrait h-full w-full object-cover" />
     </span>
   )
   return (
@@ -789,7 +790,7 @@ function CreditRoll() {
       </ul>
       <p className="calm mt-16 text-center" style={{ ['--d' as string]: '1000ms' }}>
         <Link to={to('/credits')} className="meta uppercase text-mist transition-colors hover:text-bone">
-          {t('Full filmography, cinema and stage', 'فیلم‌شناسی کامل، سینما و صحنه')} {arrow}
+          {t('Selected filmography, cinema and stage', 'سوابق منتخب، سینما و صحنه')} {arrow}
         </Link>
       </p>
     </section>
@@ -798,22 +799,22 @@ function CreditRoll() {
 
 /* ── Closing frame: the last shot — words, address, credits, name ── */
 const elsewhere = [
-  { label: 'Instagram', href: 'https://instagram.com' },
-  { label: 'IMDb', href: 'https://imdb.com' },
-  { label: 'TiWall', href: 'https://tiwall.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com/kamran.hosseinzade/' },
+  { label: 'IMDb', href: 'https://www.imdb.com/name/nm15654704/' },
+  { label: 'TiWall', href: 'https://www.tiwall.com/kamran.hosseinzade' },
 ]
 
 function Closing() {
-  const { isFa, t, n } = useLang()
+  const { isFa, t, n, to } = useLang()
   const nav = useNav()
   const [ref, seen] = useSeen<HTMLElement>('0px 0px -18% 0px')
   const [nameRef, final] = useSeen<HTMLDivElement>('0px', 0.3)
 
   const email = (
-    <a href="mailto:studio@kamranhosseinzadeh.com" lang="en" dir="ltr" className="end-email group">
-      <span className="end-email__text">studio@kamranhosseinzadeh.com</span>
+    <Link to={to('/contact')} className="end-email group">
+      <span className="end-email__text">{t('Get in touch', 'در ارتباط باشید')}</span>
       <span aria-hidden className="end-email__arrow">↗</span>
-    </a>
+    </Link>
   )
 
   const credits = (

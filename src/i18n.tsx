@@ -1,5 +1,7 @@
+'use client'
 import type { ReactNode } from 'react'
-import { Link, useLocation } from 'react-router'
+import { usePathname } from 'next/navigation'
+import { Link } from './components/Navigation'
 
 /* ── Bilingual system ────────────────────────────────────────
    English lives at /…, Persian at /fa/…  The path after the
@@ -20,7 +22,7 @@ export const withLang = (lang: Lang, path: string) =>
   lang === 'fa' ? (path === '/' ? '/fa' : `/fa${path}`) : path
 
 export function useLang() {
-  const { pathname } = useLocation()
+  const pathname = usePathname()
   const { lang, rest } = splitPath(pathname)
   return {
     lang,
@@ -61,12 +63,11 @@ export function Farsi({ children, className = '' }: { children: ReactNode; class
 /** EN / FA — typographic, inline, no chrome. Active = full-strength + red underline. */
 export function LangSwitch({ className = '' }: { className?: string }) {
   const { lang, rest } = useLang()
-  const { search, hash } = useLocation()
   const item = (l: Lang, label: string, name: string) => {
     const active = l === lang
     return (
       <Link
-        to={withLang(l, rest) + search + hash}
+        to={withLang(l, rest)}
         lang={l}
         hrefLang={l}
         aria-label={name}

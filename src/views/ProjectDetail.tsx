@@ -1,11 +1,10 @@
-import { Link, useParams } from 'react-router'
+import { Link } from '../components/Navigation'
 import { Reveal } from '../components/Reveal'
 import { categoryFa, getProject, projects } from '../data/projects'
 import { Latin, Farsi, useLang } from '../i18n'
 import { NotFound } from './NotFound'
 
-export function ProjectDetail() {
-  const { slug } = useParams()
+export function ProjectDetail({ slug }: { slug: string }) {
   const { isFa, t, n, to, arrow, back } = useLang()
   const project = slug ? getProject(slug) : undefined
   if (!project) return <NotFound />
@@ -19,11 +18,11 @@ export function ProjectDetail() {
       {/* ── Immersive header ─────────────────────────────── */}
       <header className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          {project.cover && <img
             src={project.cover.src}
             alt={t(project.cover.alt, fa.coverAlt)}
             className="h-full w-full object-cover opacity-55 grayscale"
-          />
+          />}
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/30" />
         </div>
 
@@ -72,34 +71,15 @@ export function ProjectDetail() {
               {t(project.synopsis, fa.synopsis).map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
+              {project.source && <a className="text-sm underline underline-offset-4" href={project.source} target="_blank" rel="noreferrer">{t('Reference', 'منبع')}</a>}
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ── Trailer / media placeholder ──────────────────── */}
-      <section className="border-t hairline">
-        <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-12 md:py-20">
-          <Reveal>
-            <button className="group relative flex aspect-[21/9] w-full items-center justify-center overflow-hidden bg-graphite">
-              <img
-                src={project.stills[0]?.src ?? project.cover.src}
-                alt={t('Trailer preview frame', 'فریم پیش‌نمایش تیزر')}
-                className="absolute inset-0 h-full w-full object-cover opacity-40 grayscale transition-opacity duration-700 group-hover:opacity-55"
-              />
-              <span className="relative flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-bone">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-bone/60 transition-colors group-hover:border-signal group-hover:text-signal">
-                  ▶
-                </span>
-                {t('Play trailer', 'پخش تیزر')}
-              </span>
-            </button>
-          </Reveal>
-        </div>
-      </section>
 
       {/* ── Stills gallery ───────────────────────────────── */}
-      <section className="border-t hairline">
+      {project.stills.length > 0 && <section className="border-t hairline">
         <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-12 md:py-28">
           <Reveal>
             <p className="eyebrow mb-10 text-steel">{t('Stills', 'عکس‌ها')}</p>
@@ -125,7 +105,7 @@ export function ProjectDetail() {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* ── Credits ──────────────────────────────────────── */}
       <section className="border-t hairline">

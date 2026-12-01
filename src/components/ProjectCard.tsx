@@ -1,16 +1,16 @@
-import { Link } from 'react-router'
+import { Link } from './Navigation'
 import type { Project } from '../data/projects'
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Link to={`/works/${project.slug}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden bg-graphite">
-        <img
+        {project.cover && <img
           src={project.cover.src}
           alt={project.cover.alt}
           loading="lazy"
           className="h-full w-full object-cover opacity-85 grayscale transition-all duration-[900ms] ease-out group-hover:scale-[1.03] group-hover:opacity-100 group-hover:grayscale-0"
-        />
+        />}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
         <span className="absolute left-4 top-4 font-mono text-[11px] text-mist/80">
           {String(index + 1).padStart(2, '0')}

@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from '../components/Navigation'
 import { useLang } from '../i18n'
 
 export function NotFound() {

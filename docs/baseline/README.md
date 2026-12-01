@@ -1,6 +1,6 @@
 # Figma visual baseline
 
-This directory records the approved starting point before the Vite application is migrated to Next.js. The screenshots are comparison artifacts, not the final SEO implementation.
+This directory records the approved starting point before the Vite application was migrated to Next.js. The screenshots are historical comparison artifacts, not the final implementation. See `../release.md` for current build and verification instructions.
 
 ## Capture matrix
 
@@ -113,6 +113,6 @@ A migrated or newly added section is acceptable when:
 
 ## Known baseline limitations
 
-- The About portrait currently loads from Unsplash rather than the repository. Offline or restricted capture environments show the graphite placeholder. This dependency should be replaced with an approved local asset during implementation.
+- The baseline About portrait loaded from Unsplash. The migrated page uses a typographic mark until the owner supplies an approved portrait.
 - Screenshots capture the initial viewport after fonts and visible assets settle; they do not record scroll-driven animation states.
-- The current Vite application still lacks per-page server-rendered SEO metadata. That is intentionally deferred to the Next.js migration phase.
+- The original Vite baseline lacked per-page server-rendered SEO metadata; the migrated Next.js pages now provide it.
